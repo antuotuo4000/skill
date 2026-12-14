@@ -2,328 +2,260 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antuotuo Skill Studio — GitHub Starred Skills &amp; Websites</title>
-  <meta name="description" content="@antuotuo4000 的 GitHub 收藏 Skill 与网站陈列馆，支持 3D 卡片栈、交互式预览工作台与自动跳转。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236b88ff'/%3E%3Cstop offset='100%25' stop-color='%233044e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-10-12-10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='32' y1='44' x2='48' y2='44' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Antuotuo Skill 库 · 3D 视差卡片</title>
+  <meta name="description" content="@antuotuo4000 的 GitHub 收藏 Skill 与网站 3D 视差卡片图鉴，支持卡片轮播、全景轨道、矩阵图鉴、底部胶片索引、分类搜索与自动跳转。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181622'/%3E%3Crect x='17' y='19' width='9' height='26' rx='4.5' fill='%23fff' transform='rotate(-14 17 19)'/%3E%3Crect x='36' y='17' width='9' height='28' rx='4.5' fill='%23fff' transform='rotate(-14 36 17)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP MICRO STATUS BAR -->
-    <header class="top-meta-bar">
-      <div class="meta-left">
-        <span>SKILL STUDIO</span>
-        <span class="meta-divider">/</span>
-        <span id="metaRange" class="meta-range">001–022</span>
-      </div>
+  <div class="ambient-glow" id="ambientGlow"></div>
 
-      <a class="meta-center" href="https://github.com/antuotuo4000" target="_blank" rel="noopener noreferrer">
-        <span>@antuotuo4000</span>
-      </a>
-
-      <div class="meta-right">
-        <span class="meta-label">SYNCED WITH</span>
-        <span class="meta-source">
-          <span class="meta-source-icon" aria-hidden="true">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-          </span>
-          <span>GitHub Stars</span>
-        </span>
-        <button id="syncGithubBtn" class="sync-pill" type="button" title="从 GitHub 实时同步最新收藏">
-          <span class="sync-dot"></span>
-          <span id="syncBadgeLabel">LIVE · 22</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- FLOATING SEARCH & COMMAND PILL -->
-    <div class="command-bar" role="search">
-      <button id="stackToggleBtn" class="stack-toggle-btn" type="button" title="切换 网格总览 / 3D 卡片栈视图 (快捷键 S)">
-        <span>The stack</span>
-        <span id="stackCountBadge" class="stack-count">22</span>
-      </button>
-
-      <div class="search-wrap">
-        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="搜索 Skill、仓库、分类或标签… 按 Enter 直接跳转"
-        />
-        <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">✕</button>
-      </div>
-
-      <div class="command-actions">
-        <button id="directJumpBtn" class="direct-jump-toggle" type="button" title="开启后点击卡片直接跳转对应官网或 GitHub 仓库">
-          <span class="direct-jump-dot"></span>
-          <span class="toggle-text">直达跳转</span>
-        </button>
-        <span class="kbd-hint">Ctrl K</span>
-        <button id="quickLaunchBtn" class="quick-launch-btn" type="button" title="快速打开当前 / 首个匹配站点">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 19V5"></path>
-            <path d="m5 12 7-7 7 7"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== VIEW 1: GRID OVERVIEW ==================== -->
-    <main id="viewGrid" class="view-panel active">
-      <section class="studio-hero">
-        <div class="hero-eyebrow">
-          <span id="heroTotalEyebrow" class="hero-eyebrow-accent">22 REPOS</span>
-          <span class="hero-eyebrow-sep">/</span>
-          <span class="hero-eyebrow-muted">ONE SKILL STUDIO</span>
-        </div>
-        <div class="hero-title-row">
-          <span class="hero-badge" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"></polyline>
-              <line x1="12" y1="19" x2="20" y2="19"></line>
-            </svg>
-          </span>
-          <h1 class="hero-title">Antuotuo<span class="hero-title-light">skill studio</span></h1>
-        </div>
-      </section>
-
-      <section id="skillsGrid" class="skills-grid" aria-label="GitHub 收藏 Skills 列表"></section>
-
-      <div class="grid-summary-wrap">
-        <button id="gridSummaryPill" class="grid-summary-pill" type="button" title="进入 3D 卡片栈沉浸浏览">
-          <span>22 starred</span>
-          <span class="summary-arrow">→</span>
-          <span>6 categories</span>
-          <span class="summary-arrow">→</span>
-          <span>@antuotuo4000</span>
-          <span class="summary-mono">★ 896.6k</span>
-        </button>
-      </div>
-    </main>
-
-    <!-- ==================== VIEW 2: 3D FANNED STACK VIEW ==================== -->
-    <section id="viewStack" class="view-panel" aria-label="3D 卡片栈浏览器">
-      <div class="stack-hero">
-        <div class="hero-eyebrow">
-          <span id="stackEyebrowCat" class="hero-eyebrow-accent">Everything</span>
-          <span class="hero-eyebrow-sep">/</span>
-          <span id="stackEyebrowSub" class="hero-eyebrow-muted">22 curated GitHub stars &amp; skills.</span>
-        </div>
-        <div class="hero-title-row">
-          <span class="hero-badge" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"></polyline>
-              <line x1="12" y1="19" x2="20" y2="19"></line>
-            </svg>
-          </span>
-          <h2 class="hero-title">Antuotuo</h2>
-        </div>
-        <span class="stack-hero-subtitle">skill studio</span>
-      </div>
-
-      <div class="stack-stage">
-        <div id="stackDeckViewport" class="stack-deck-viewport"></div>
-        <aside id="stackDetailCard" class="stack-detail-card"></aside>
-      </div>
-
-      <div class="stack-controls-row">
-        <div class="stack-steps-label">
-          <span class="active">BROWSE</span>
-          <span>/</span>
-          <span class="active">SELECT</span>
-          <span>/</span>
-          <span>INSPECT</span>
-          <span>/</span>
-          <span>OPEN</span>
-        </div>
-        <div class="stack-nav-btns">
-          <button id="stackPrevBtn" class="stack-nav-btn" type="button" aria-label="上一个 Skill">←</button>
-          <button id="stackNextBtn" class="stack-nav-btn" type="button" aria-label="下一个 Skill">→</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: INTERACTIVE DETAIL STUDIO ==================== -->
-    <section id="viewStudio" class="view-panel" aria-label="Skill 交互详情工作台">
-      <div class="studio-topbar">
-        <div class="studio-crumb">
-          <span id="studioCrumbNum" class="studio-crumb-num">SKILL 01</span>
-          <span class="meta-divider">/</span>
-          <span id="studioCrumbName" class="studio-crumb-name">VIDEO-SHOTCRAFT</span>
-          <span id="studioOwnerBadge" class="studio-owner-badge">@OWNER</span>
-        </div>
-        <div class="studio-topbar-right">
-          <button id="studioPrevBtn" class="studio-icon-btn" type="button" title="上一个 Skill (←)">←</button>
-          <button id="studioNextBtn" class="studio-icon-btn" type="button" title="下一个 Skill (→)">→</button>
-          <button id="studioCloseBtn" class="studio-icon-btn" type="button" title="返回总览 (Esc)">✕</button>
-        </div>
-      </div>
-
-      <div class="studio-main-grid">
-        <!-- Left Stage + Timeline -->
-        <div class="studio-left-col">
-          <div class="cinema-viewport">
-            <canvas id="cinemaCanvas" class="cinema-canvas"></canvas>
-            <div class="cinema-hud-top">
-              <span id="cinemaHudLeft">LIVE PREVIEW / 01</span>
-              <span id="cinemaHudRight">@ANTUOTUO4000 · GITHUB</span>
-            </div>
-            <div class="cinema-hud-bottom">
-              <div class="cinema-dots">
-                <span class="active"></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <button id="cinemaPlayToggle" class="cinema-play-toggle" type="button">❚❚ LIVE</button>
-                <span id="cinemaTimecode">00:00:00</span>
-              </div>
-            </div>
+  <div class="page-shell">
+    <!-- ==================== TOP FLOATING EDITORIAL NAV ==================== -->
+    <header class="top-header">
+      <div class="glass-bar header-bar">
+        <div class="header-nav-grid">
+          <!-- Brand -->
+          <div class="brand-wrap">
+            <button id="brandHome" type="button" class="brand-home-btn" title="重置筛选并返回首张卡片">
+              <span class="brand-logo" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <rect x="6.5" y="7.5" width="3.2" height="9" rx="1.6" fill="currentColor" transform="rotate(-14 6.5 7.5)" />
+                  <rect x="13.5" y="6.5" width="3.2" height="10" rx="1.6" fill="currentColor" transform="rotate(-14 13.5 6.5)" />
+                </svg>
+              </span>
+              <span class="brand-title truncate">Antuotuo Skill 库</span>
+            </button>
+            <span class="font-mono-num brand-3d-tag">3D</span>
           </div>
 
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <span id="timelineMetaLeft">001 / 022  ·  60 FPS</span>
-              <span id="timelineMetaRight">Skill.tsx</span>
+          <!-- Integrated Search Box + Two-Level Category Filter Combobox -->
+          <div id="searchComboWrap" class="search-combo-wrap">
+            <div class="search-pill">
+              <button id="btnFilterTrigger" type="button" class="filter-trigger-btn" aria-expanded="false" aria-controls="filterPopover" title="展开分类与细分标签筛选">
+                <span id="filterTriggerDot" class="filter-trigger-dot"></span>
+                <span id="filterTriggerLabel" class="truncate">全部类别</span>
+                <svg class="filter-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <span class="combo-divider" aria-hidden="true"></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" class="search-icon" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="m20 20-3.8-3.8"></path>
+              </svg>
+              <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索 Skill / 仓库 / 标签 (按 / 聚焦，Enter 直达)" aria-label="搜索收藏 Skill 或筛选分类" />
+              <span id="searchCountBadge" class="font-mono-num search-count-badge">22</span>
+              <button id="btnClearSearch" type="button" class="search-clear-btn hidden" aria-label="清空搜索与筛选" title="清空搜索与筛选">×</button>
             </div>
-            <div class="timeline-tracks">
-              <div class="timeline-row">
-                <span class="timeline-label">Target</span>
-                <div id="timelineLaneTarget" class="timeline-lane"></div>
+
+            <!-- Floating Filter Popover -->
+            <div id="filterPopover" class="filter-popover" role="region" aria-label="分类筛选与快速直达面板">
+              <div id="quickMatchSection" class="popover-section hidden">
+                <div class="popover-section-label">
+                  <span>快速直达（点击立即跳转官网）</span>
+                  <span id="quickMatchHint" class="font-mono-num"></span>
+                </div>
+                <div id="quickMatchList" class="popover-chip-list"></div>
               </div>
-              <div class="timeline-row">
-                <span class="timeline-label">Topics</span>
-                <div id="timelineLaneTopics" class="timeline-lane"></div>
+
+              <div class="popover-section">
+                <div class="popover-section-label">
+                  <span>一级领域分类</span>
+                  <span class="font-mono-num">6 SECTORS</span>
+                </div>
+                <nav id="categoryNav" class="popover-chip-list" aria-label="一级领域分类"></nav>
               </div>
-              <div class="timeline-row">
-                <span class="timeline-label">Metrics</span>
-                <div id="timelineLaneMetrics" class="timeline-lane"></div>
+
+              <div class="popover-section">
+                <div class="popover-section-label">
+                  <span>二级细分标签</span>
+                  <span id="popoverSubScope" class="font-mono-num"></span>
+                </div>
+                <nav id="subCategoryNav" class="popover-chip-list" aria-label="二级细分标签"></nav>
               </div>
-              <div class="timeline-row">
-                <span class="timeline-label">Pulse</span>
-                <div class="timeline-lane">
-                  <canvas id="timelineWaveform" class="timeline-waveform"></canvas>
+
+              <div class="popover-footer">
+                <span id="popoverStatusText" class="popover-status truncate"></span>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                  <button id="btnPopoverReset" type="button" class="popover-btn-reset hidden">重置</button>
+                  <button id="btnPopoverDone" type="button" class="popover-btn-done">完成</button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right Editorial Control & Jump Panel -->
-        <aside class="studio-right-col">
-          <h2 id="studioHeadline" class="studio-headline">
-            <div>Write it.</div>
-            <div>Render it.</div>
-            <div class="muted-line">Ship it.</div>
-          </h2>
+          <!-- Header Controls & Card View Switcher -->
+          <div class="header-controls">
+            <button id="btnThemeToggle" type="button" class="icon-pill-btn desktop-only" title="切换浅色 / 深色主题" aria-label="切换浅色深色模式">
+              <span id="themeIcon">◐</span>
+            </button>
+            <button id="btnSoundToggle" type="button" class="icon-pill-btn desktop-only" title="翻页音效开关" aria-label="切换卡片翻页音效">
+              <span id="soundSvg" style="display:inline-flex;"></span>
+            </button>
+            <button id="btnSyncGithub" type="button" class="icon-pill-btn desktop-only" title="从 GitHub 实时同步 @antuotuo4000 的最新收藏">
+              <span class="sync-dot"></span>
+              <span class="font-mono-num" style="font-size:10px;">SYNC</span>
+            </button>
 
-          <div class="studio-desc-block">
-            <div class="studio-desc-head">
-              <span id="studioZhTitle" class="studio-zh-title">影院级产品宣传片工作台</span>
-              <span id="studioMiniTag" class="studio-mini-tag">124 SHOTS</span>
+            <div class="view-switcher" role="tablist" aria-label="卡片展示模式切换">
+              <button type="button" data-view="carousel" class="is-active" aria-selected="true">卡片</button>
+              <button type="button" data-view="orbit" aria-selected="false">全景</button>
+              <button type="button" data-view="matrix" aria-selected="false">图鉴</button>
             </div>
-            <p id="studioZhDesc" class="studio-zh-desc"></p>
-            <p id="studioEnDesc" class="studio-en-desc"></p>
-            <div id="studioIndexTag" class="studio-index-tag"></div>
-          </div>
-
-          <div class="studio-sliders">
-            <div class="slider-row">
-              <div class="slider-label-row">
-                <span>MOTION</span>
-                <span id="valMotion">0.72</span>
-              </div>
-              <input id="sliderMotion" class="studio-range" type="range" min="0" max="100" value="72" />
-            </div>
-            <div class="slider-row">
-              <div class="slider-label-row">
-                <span>COLOR</span>
-                <span id="valColor">0.50</span>
-              </div>
-              <input id="sliderColor" class="studio-range" type="range" min="0" max="100" value="50" />
-            </div>
-            <div class="slider-row">
-              <div class="slider-label-row">
-                <span>INTENSITY</span>
-                <span id="valIntensity">0.82</span>
-              </div>
-              <input id="sliderIntensity" class="studio-range" type="range" min="0" max="100" value="82" />
-            </div>
-          </div>
-
-          <div class="studio-links-panel">
-            <div id="studioLinksList"></div>
-            <div class="studio-cta-row">
-              <a id="studioOpenPrimaryBtn" class="btn-primary-jump" href="#" target="_blank" rel="noopener noreferrer">
-                立即访问官网 ↗
-              </a>
-              <button id="studioAutoJumpBtn" class="btn-secondary-pill" type="button" title="触发自动跳转倒计时">
-                自动跳转
-              </button>
-              <button id="studioCopyJumpBtn" class="btn-secondary-pill" type="button" title="复制可自动跳转的短链接">
-                直达链
-              </button>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Dark CLI Card -->
-      <div class="cli-card">
-        <div class="cli-header">
-          <div class="cli-header-left">
-            <span>QUICK CLI</span>
-            <span class="cli-pill-blue">GITHUB · SKILL</span>
-          </div>
-          <div class="cli-header-right">
-            <span>PROMPT → <strong id="cliTargetName" style="color:#cbd5e1;">REPO</strong></span>
-            <button id="cliCopyBtn" class="cli-copy-btn" type="button">Copy</button>
           </div>
         </div>
-        <div id="cliCommandText" class="cli-body"></div>
       </div>
+    </header>
 
-      <!-- Bottom 4 Bento Metrics -->
-      <div id="metricsBento" class="metrics-bento"></div>
-    </section>
+    <!-- ==================== MAIN CONTENT VIEWS ==================== -->
+    <main class="main-stage">
+      <!-- EMPTY STATE -->
+      <section id="viewEmpty" class="empty-panel hidden">
+        <div class="hollow-num" style="font-size:58px;margin-bottom:8px;">00</div>
+        <h2 style="margin:0;font-size:20px;font-weight:800;">未找到匹配的 Skill 项目</h2>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--ink-2);">试试切换领域分类或清空搜索关键词。</p>
+        <button id="btnResetFilters" type="button" class="empty-btn">重置全部筛选</button>
+      </section>
+
+      <!-- VIEW 1: 3-CARD CLOCK-DIAL 3D PARALLAX CAROUSEL -->
+      <section id="viewCarousel">
+        <div id="carouselStage" class="carousel-viewport" aria-label="GitHub 收藏 Skill 3D 视差卡片轮播"></div>
+
+        <!-- 3D Parallax Control Bar -->
+        <div class="control-strip" role="toolbar" aria-label="3D 视差控制栏">
+          <button id="btnTiltMode" type="button" class="px-ctrl-pill is-on" aria-pressed="true">
+            <span aria-hidden="true">◈</span>
+            <span>3D 倾角</span>
+          </button>
+          <button id="btnReelMode" type="button" class="px-ctrl-pill" aria-pressed="false">
+            <span aria-hidden="true">▷</span>
+            <span>2.5D 运镜</span>
+          </button>
+          <button id="btnExplodeMode" type="button" class="px-ctrl-pill" aria-pressed="false">
+            <span aria-hidden="true">❖</span>
+            <span>拆层透视</span>
+          </button>
+          <button id="btnHoloMode" type="button" class="px-ctrl-pill is-on" aria-pressed="true">
+            <span aria-hidden="true">✧</span>
+            <span>全息棱镜</span>
+          </button>
+          <button id="btnClockToggle" type="button" class="clock-pill" aria-pressed="true" aria-label="暂停或恢复时钟自动轮播">
+            <span class="clock-dial">
+              <svg class="clock-ring-svg" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
+                <circle class="clock-ring-bg" cx="11" cy="11" r="9"></circle>
+                <circle id="clockRingFg" class="clock-ring-fg" cx="11" cy="11" r="9"></circle>
+              </svg>
+              <span id="clockIcon" class="clock-icon-txt">❚❚</span>
+            </span>
+            <span id="clockLabel" class="font-mono-num">时钟轮播</span>
+          </button>
+          <button id="btnJumpCurrent" type="button" class="px-ctrl-pill" title="直接跳转当前 Skill 对应官网或 GitHub 仓库">
+            <span>立即访问 ↗</span>
+          </button>
+        </div>
+
+        <!-- Editorial Caption -->
+        <div class="caption-wrap">
+          <div id="carouselCaption" class="caption-anim">
+            <div id="captionNum" class="hollow-num">001</div>
+            <div class="caption-body">
+              <div id="captionMeta" class="font-mono-num caption-meta truncate"></div>
+              <div class="caption-headline-row">
+                <h1 id="captionHeadline" class="caption-headline truncate"></h1>
+                <a id="captionDirectLink" class="font-mono-num caption-link-inline" href="#" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <p id="captionSub" class="caption-sub"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PANORAMIC 3D ORBIT -->
+      <section id="viewOrbit" class="hidden">
+        <div id="orbitStage" class="orbit-stage" aria-label="GitHub 收藏 Skill 全景环形轨道"></div>
+        <div class="orbit-footer">
+          <div id="orbitEyebrow" class="font-mono-num orbit-eyebrow">THE COMPLETE 3D KIT · 22 GITHUB SKILLS</div>
+          <h2 class="orbit-heading">全景 Skill 图鉴，环形一览。</h2>
+          <p class="orbit-sub">每环精选 12 个收藏顺时针公转 · 悬停放大暂停，点击自动跳转对应网站。</p>
+          <div class="orbit-pager-row">
+            <button id="btnOrbitPrevPage" type="button" class="pager-btn">← 上一组</button>
+            <button id="btnOrbitToggle" type="button" class="clock-pill" aria-pressed="true" aria-label="暂停或恢复全景轨道转动">
+              <span class="clock-dial">
+                <svg class="clock-ring-svg" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
+                  <circle class="clock-ring-bg" cx="11" cy="11" r="9"></circle>
+                  <circle id="orbitRingFg" class="clock-ring-fg" cx="11" cy="11" r="9"></circle>
+                </svg>
+                <span id="orbitIcon" class="clock-icon-txt">❚❚</span>
+              </span>
+              <span id="orbitLabel" class="font-mono-num">轨道公转</span>
+            </button>
+            <span id="orbitPageBadge" class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--ink-2);padding:0 6px;">1 / 2</span>
+            <button id="btnOrbitNextPage" type="button" class="pager-btn">下一组 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 4-COLUMN 3D MATRIX FIELD GUIDE -->
+      <section id="viewMatrix" class="hidden">
+        <div class="matrix-wrap">
+          <div class="matrix-head">
+            <div>
+              <div id="matrixEyebrow" class="font-mono-num matrix-eyebrow">3D PARALLAX MATRIX · 22 SKILLS</div>
+              <h2 class="matrix-title">全量 Skill 图鉴，点击直达官网。</h2>
+            </div>
+            <div id="matrixPagerTop" style="display:flex;align-items:center;gap:8px;"></div>
+          </div>
+          <div id="matrixGrid" class="matrix-grid"></div>
+          <div id="matrixPagerBottom" class="matrix-pager-row"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM FILMSTRIP INDEX ==================== -->
+    <footer class="bottom-footer">
+      <div class="glass-bar filmstrip-shell">
+        <div class="filmstrip-header">
+          <div class="filmstrip-head-left">
+            <span class="font-mono-num filmstrip-kicker">INDEX</span>
+            <span class="filmstrip-label">Skill 索引</span>
+          </div>
+          <div class="filmstrip-head-right">
+            <button id="btnFilmFirst" type="button" class="film-edge-btn" title="第一个">«</button>
+            <span id="filmstripCounter" class="font-mono-num film-counter">001 / 022</span>
+            <button id="btnFilmLast" type="button" class="film-edge-btn" title="最后一个">»</button>
+          </div>
+        </div>
+        <div id="filmstrip" class="filmstrip-track no-scrollbar"></div>
+      </div>
+      <div class="font-mono-num footer-micro">
+        <span class="truncate">ANTUOTUO SKILL 3D PARALLAX · 点击主卡自动跳转官网 · E 拆层 · ←/→ 翻页 · / 搜索</span>
+        <span id="footerCountText" style="flex-shrink:0;">@ANTUOTUO4000 · 22 GITHUB STARS</span>
+      </div>
+    </footer>
   </div>
 
-  <!-- BOTTOM FLOATING CATEGORY DOCK -->
-  <nav class="bottom-dock-wrap" aria-label="Skill 分类导航">
-    <div id="bottomDock" class="bottom-dock"></div>
-  </nav>
-
-  <!-- AUTO-REDIRECT OVERLAY (?go=repo or 自动跳转 button) -->
+  <!-- URL AUTO-REDIRECT OVERLAY (?go=repo) -->
   <div id="redirectOverlay" class="redirect-overlay" role="dialog" aria-modal="true" aria-labelledby="redirectTitle">
     <div class="redirect-card">
-      <div id="redirectBadge" class="redirect-badge">AUTO JUMP</div>
+      <div id="redirectBadge" class="font-mono-num redirect-badge">AUTO JUMP</div>
       <h3 id="redirectTitle" class="redirect-title">正在跳转…</h3>
-      <p id="redirectUrl" class="redirect-url"></p>
+      <p id="redirectUrl" class="font-mono-num redirect-url"></p>
       <div class="redirect-progress">
         <div id="redirectProgressBar" class="redirect-progress-bar"></div>
       </div>
       <div class="redirect-actions">
-        <button id="redirectNowBtn" class="btn-primary-jump" type="button" style="flex:0 0 auto;padding:10px 22px;">立即前往 ↗</button>
-        <button id="redirectCancelBtn" class="btn-secondary-pill" type="button">留在展馆</button>
+        <button id="redirectNowBtn" type="button" class="empty-btn" style="margin:0;">立即前往 ↗</button>
+        <button id="redirectCancelBtn" type="button" class="pager-btn">留在图鉴</button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="studioToast" class="studio-toast" role="status" aria-live="polite"></div>
+  <div id="toastPill" class="toast-pill" role="status" aria-live="polite"></div>
 
   <script src="./visuals.js"></script>
   <script src="./app.js"></script>
